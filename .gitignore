@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# Banco local gerado automaticamente no desenvolvimento.
+server/database/*.sqlite
+server/database/*.sqlite-shm
+server/database/*.sqlite-wal
+server/uploads/
+
+npm-debug.log*
+.DS_Store

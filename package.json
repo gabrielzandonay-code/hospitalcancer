@@ -1,0 +1,37 @@
+{
+  "name": "controle-beneficente",
+  "version": "1.0.0",
+  "description": "Aplicativo administrativo local para evento beneficente.",
+  "main": "electron/main.cjs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,VITE,ELECTRON -c green,cyan,magenta \"npm run dev:server\" \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:server": "node server/index.cjs",
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev:electron": "wait-on tcp:3333 http://127.0.0.1:5173 && node electron/run.cjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.544.0",
+    "multer": "^2.1.1",
+    "pdf-parse": "^2.4.5",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "electron": "^42.3.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.1.7",
+    "wait-on": "^9.0.1"
+  }
+}
